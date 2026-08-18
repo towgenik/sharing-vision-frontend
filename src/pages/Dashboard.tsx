@@ -63,20 +63,26 @@ export default function Dashboard() {
                 <th>Title</th>
                 <th>Category</th>
                 <th>Updated</th>
+                <th>Status</th>
                 <th>Actions</th>
               </tr>
             </thead>
             <tbody>
               {posts.map((p) => (
                 <tr key={p.Id}>
-                  <td>
-                    {p.Title}
-                    {tab !== 'thrash' && (
-                      <span className={`badge ${p.Status}`}> {p.Status}</span>
-                    )}
-                  </td>
+                  <td>{p.Title}</td>
                   <td>{p.Category || '—'}</td>
-                  <td>{new Date(p.Updated_date).toLocaleString()}</td>
+                  <td>
+                    {new Date(p.Updated_date).toLocaleString(undefined, {
+                      dateStyle: 'medium',
+                      timeStyle: 'short',
+                    })}
+                  </td>
+                  <td>
+                    <span className={`badge ${p.Status}`}>
+                      {STATUS_LABELS[p.Status] ?? p.Status}
+                    </span>
+                  </td>
                   <td>
                     {tab !== 'thrash' ? (
                       <>
