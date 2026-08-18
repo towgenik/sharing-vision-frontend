@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
 import { getPost, updatePost } from '../api'
 import type { PostPayload, Status } from '../types'
+import { VALIDATION } from '../types'
 
 export default function EditPost() {
   const { id } = useParams()
@@ -32,8 +33,16 @@ export default function EditPost() {
 
   const submit = async () => {
     setError('')
-    if (!title.trim()) {
-      setError('Title is required.')
+    if (title.trim().length < VALIDATION.titleMin) {
+      setError(`Title must be at least ${VALIDATION.titleMin} characters.`)
+      return
+    }
+    if (category.trim().length < VALIDATION.categoryMin) {
+      setError(`Category must be at least ${VALIDATION.categoryMin} characters.`)
+      return
+    }
+    if (content.trim().length < VALIDATION.contentMin) {
+      setError(`Content must be at least ${VALIDATION.contentMin} characters.`)
       return
     }
     const payload: PostPayload = {

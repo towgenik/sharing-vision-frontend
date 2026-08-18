@@ -18,7 +18,8 @@ export default function Dashboard() {
   const load = useCallback(async () => {
     try {
       setError('')
-      setPosts(await listPosts(tab))
+      const { data } = await listPosts(tab)
+      setPosts(data)
     } catch (e) {
       setError(e instanceof Error ? e.message : String(e))
     }

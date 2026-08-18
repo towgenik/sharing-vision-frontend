@@ -17,12 +17,27 @@ export type PostPayload = {
   Status: Status
 }
 
+/** Result of a list call: the page + total row count (header). */
+export interface ListResult {
+  data: Post[]
+  total: number
+}
+
 export interface PreviewPage {
   data: Post[]
   page: number
   per_page: number
   total: number
   total_pages: number
+}
+
+/** Backend validation bounds (spec §4), mirrored on the client for fast feedback. */
+export const VALIDATION = {
+  titleMin: 20,
+  titleMax: 200,
+  contentMin: 200,
+  categoryMin: 3,
+  categoryMax: 100,
 }
 
 export const STATUS_LABELS: Record<Status, string> = {
